@@ -1,0 +1,17 @@
+local/
+.venv/
+__pycache__/
+.pytest_cache/
+*.tif
+*.tiff
+*.npy
+*.npz
+*.zip
+*.whl
+*.pyd
+*.dll
+*.pt
+*.bin
+*.zarr/
+*.tifxyz/
+receipt.json

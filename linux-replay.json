@@ -1,0 +1,633 @@
+{
+  "base_archive": "66a632174ff69a5505941ffbab03e42e87521feb388669c4f163c2681ff373ea",
+  "linux_requirements": "e9b6e3041c31081d2ecb9cf2d92884ee74913eee1c87567b4084fe85d0e85823",
+  "runs": {
+    "enabled": {
+      "backend": "zarr",
+      "manifest_sha256": "38ed9a408bab65e603bdff2d2996af91af9ef6ad37b08a4d3bf8b06d83b9d32b",
+      "axis_sha256": "b6da51b5e37a68aa3ac80c03a60d168480bf9a10a9bd48ec7126b25e2e3f6824",
+      "start_xyz_sha256": "ddecd54fd20ebcf5406e60036ede7f358ab7e6928d8dbb526e188d7b8338814c",
+      "coverage_zyx": {
+        "nx": [
+          [
+            1920,
+            736,
+            672
+          ],
+          [
+            2368,
+            1120,
+            1056
+          ]
+        ],
+        "ny": [
+          [
+            1920,
+            736,
+            672
+          ],
+          [
+            2368,
+            1120,
+            1056
+          ]
+        ],
+        "grad_mag": [
+          [
+            1920,
+            736,
+            672
+          ],
+          [
+            2368,
+            1120,
+            1056
+          ]
+        ]
+      },
+      "samples": {
+        "grad_mag": {
+          "min_zyx": [
+            1997,
+            790,
+            722
+          ],
+          "end_zyx": [
+            2255,
+            1067,
+            988
+          ],
+          "positions": 11474132
+        },
+        "nx": {
+          "min_zyx": [
+            1997,
+            790,
+            722
+          ],
+          "end_zyx": [
+            2255,
+            1067,
+            988
+          ],
+          "positions": 7312956
+        },
+        "ny": {
+          "min_zyx": [
+            1997,
+            790,
+            722
+          ],
+          "end_zyx": [
+            2255,
+            1067,
+            988
+          ],
+          "positions": 7312956
+        }
+      },
+      "optimizer_updates": 6000,
+      "starting_entry": {
+        "name": "shell_0001.tifxyz",
+        "source_index": 0,
+        "source_stage": "umbilicus_radial_unoptimized",
+        "catalog_ordinal": 1,
+        "source_metadata_preserved": true
+      },
+      "effective_growth": "inward",
+      "compiled_cylinder_normal": false,
+      "threads": 1,
+      "precision_bits": 32,
+      "status": "complete",
+      "source": {
+        "commit": "54e1f07ad8097953035351f4b1db834ee1d59c99",
+        "manifest_sha256": "a85c74e6c82d4271ff85b2354912841954dbc7c8c7588b899b2bb47307200231",
+        "files": 46,
+        "bytes": 1558849
+      },
+      "cyl_outside": 100.0,
+      "effective_config_sha256": "f30155b3fd78f2f2c3843ba25d70bda325146703aeda59d2c350367d4bb53837",
+      "shell_count": 3,
+      "inwards": true,
+      "seconds": 153.905,
+      "pool": {
+        "max_live_bytes": 89927552,
+        "current_bytes": 0,
+        "cap_mib": 512
+      },
+      "fields": [
+        {
+          "mode": "outside",
+          "shape_zyx": [
+            79,
+            81,
+            80
+          ],
+          "sha256": "c5b3e1b0b117ee4e45b0c265a31e168365c297c16f312413a85e887266614721",
+          "active": 509117
+        },
+        {
+          "mode": "outside",
+          "shape_zyx": [
+            79,
+            76,
+            80
+          ],
+          "sha256": "cf609f00b6b793cc971dc316ab0889ae81cf97675db1f288fbaeb98a8858f43a",
+          "active": 478348
+        }
+      ],
+      "exports": [
+        {
+          "name": "interm_shell_0002.tifxyz",
+          "shape": [
+            6,
+            16,
+            3
+          ],
+          "stage": "stage0.cyl_grow_shell2",
+          "index": 1,
+          "scale": [
+            0.005,
+            0.005
+          ],
+          "xyz_sha256": "e552faad701f2338783aa9a4fae88236c6070d211b3209d5e95ca6a3075d58da"
+        },
+        {
+          "name": "interm_shell_0003.tifxyz",
+          "shape": [
+            6,
+            14,
+            3
+          ],
+          "stage": "stage0.cyl_grow_shell3",
+          "index": 2,
+          "scale": [
+            0.005,
+            0.005
+          ],
+          "xyz_sha256": "024c91651fdc1d03e78513c61d3c4a966715e10e67012e3dad14405d58e79eab"
+        },
+        {
+          "name": "shell_0002.tifxyz",
+          "shape": [
+            6,
+            16,
+            3
+          ],
+          "stage": "stage0.cyl_grow_refine_shell2",
+          "index": 1,
+          "scale": [
+            0.005,
+            0.005
+          ],
+          "xyz_sha256": "9c1d5cf807d9f85342e1c39f73f7b55cfef64821a596e8c0c74030e35f2d614a"
+        },
+        {
+          "name": "shell_0003.tifxyz",
+          "shape": [
+            6,
+            14,
+            3
+          ],
+          "stage": "stage0.cyl_grow_refine_shell3",
+          "index": 2,
+          "scale": [
+            0.005,
+            0.005
+          ],
+          "xyz_sha256": "cc73ab18705ded2300ad1bb245b3d83e8d6c71d313e58f17677bf8946e2795f1"
+        }
+      ],
+      "torch_version": "2.16.0+cpu",
+      "config_sha256": "cdc9deeb5be601498af258181aca46cb0e4b825aed8b4c3cee891e6678d80c8c",
+      "seed_xyz": [
+        3139.0,
+        4020.0,
+        8499.0
+      ],
+      "nearest": "shell_0001.tifxyz",
+      "nearest_triangle_vox": 72.66081302875712
+    },
+    "disabled": {
+      "backend": "zarr",
+      "manifest_sha256": "38ed9a408bab65e603bdff2d2996af91af9ef6ad37b08a4d3bf8b06d83b9d32b",
+      "axis_sha256": "b6da51b5e37a68aa3ac80c03a60d168480bf9a10a9bd48ec7126b25e2e3f6824",
+      "start_xyz_sha256": "ddecd54fd20ebcf5406e60036ede7f358ab7e6928d8dbb526e188d7b8338814c",
+      "coverage_zyx": {
+        "nx": [
+          [
+            1920,
+            736,
+            672
+          ],
+          [
+            2368,
+            1120,
+            1056
+          ]
+        ],
+        "ny": [
+          [
+            1920,
+            736,
+            672
+          ],
+          [
+            2368,
+            1120,
+            1056
+          ]
+        ],
+        "grad_mag": [
+          [
+            1920,
+            736,
+            672
+          ],
+          [
+            2368,
+            1120,
+            1056
+          ]
+        ]
+      },
+      "samples": {
+        "grad_mag": {
+          "min_zyx": [
+            1984,
+            790,
+            687
+          ],
+          "end_zyx": [
+            2273,
+            1067,
+            1013
+          ],
+          "positions": 9148158
+        },
+        "nx": {
+          "min_zyx": [
+            1984,
+            790,
+            687
+          ],
+          "end_zyx": [
+            2273,
+            1067,
+            1013
+          ],
+          "positions": 7312956
+        },
+        "ny": {
+          "min_zyx": [
+            1984,
+            790,
+            687
+          ],
+          "end_zyx": [
+            2273,
+            1067,
+            1013
+          ],
+          "positions": 7312956
+        }
+      },
+      "optimizer_updates": 6000,
+      "starting_entry": {
+        "name": "shell_0001.tifxyz",
+        "source_index": 0,
+        "source_stage": "umbilicus_radial_unoptimized",
+        "catalog_ordinal": 1,
+        "source_metadata_preserved": true
+      },
+      "effective_growth": "inward",
+      "compiled_cylinder_normal": false,
+      "threads": 1,
+      "precision_bits": 32,
+      "status": "complete",
+      "source": {
+        "commit": "54e1f07ad8097953035351f4b1db834ee1d59c99",
+        "manifest_sha256": "a85c74e6c82d4271ff85b2354912841954dbc7c8c7588b899b2bb47307200231",
+        "files": 46,
+        "bytes": 1558849
+      },
+      "cyl_outside": 0.0,
+      "effective_config_sha256": "31e58528a409b77603e9debc4f0adac88c24f4c38f69c260da50f3d182de0f26",
+      "shell_count": 3,
+      "inwards": true,
+      "seconds": 150.753,
+      "pool": {
+        "max_live_bytes": 89927552,
+        "current_bytes": 0,
+        "cap_mib": 512
+      },
+      "fields": [],
+      "exports": [
+        {
+          "name": "interm_shell_0002.tifxyz",
+          "shape": [
+            6,
+            16,
+            3
+          ],
+          "stage": "stage0.cyl_grow_shell2",
+          "index": 1,
+          "scale": [
+            0.005,
+            0.005
+          ],
+          "xyz_sha256": "fcf4a762584893e2ac40ee82f39194758b8224ce6554e0a10691ad5b389b3674"
+        },
+        {
+          "name": "interm_shell_0003.tifxyz",
+          "shape": [
+            6,
+            14,
+            3
+          ],
+          "stage": "stage0.cyl_grow_shell3",
+          "index": 2,
+          "scale": [
+            0.005,
+            0.005
+          ],
+          "xyz_sha256": "bef6d574ef08f9e0c10baead5af479e5c473071fe05e3f331dc618b9edaf612b"
+        },
+        {
+          "name": "shell_0002.tifxyz",
+          "shape": [
+            6,
+            16,
+            3
+          ],
+          "stage": "stage0.cyl_grow_refine_shell2",
+          "index": 1,
+          "scale": [
+            0.005,
+            0.005
+          ],
+          "xyz_sha256": "fa4d54edf5ecfdf9de2d2552c82ed5adcfe2d0ff14dac5e1dbeeae018938a881"
+        },
+        {
+          "name": "shell_0003.tifxyz",
+          "shape": [
+            6,
+            14,
+            3
+          ],
+          "stage": "stage0.cyl_grow_refine_shell3",
+          "index": 2,
+          "scale": [
+            0.005,
+            0.005
+          ],
+          "xyz_sha256": "4e4560d7cb9008fb42214fdf7fa6d2f299017378bd8f743aee603daac954af68"
+        }
+      ],
+      "torch_version": "2.16.0+cpu",
+      "config_sha256": "cdc9deeb5be601498af258181aca46cb0e4b825aed8b4c3cee891e6678d80c8c",
+      "seed_xyz": [
+        3139.0,
+        4020.0,
+        8499.0
+      ],
+      "nearest": "shell_0003.tifxyz",
+      "nearest_triangle_vox": 23.228286283998788
+    }
+  },
+  "logs": {
+    "pin": {
+      "task": "pin",
+      "exit_status": 0,
+      "elapsed_s": 0.170544193000012,
+      "user_s": 0.07592499999999999,
+      "system_s": 0.050616999999999995,
+      "maxrss_KiB": 21312,
+      "audit_rejections": [],
+      "threads_at_exit": 1,
+      "python": "3.12.3",
+      "libc": "glibc 2.39",
+      "torch": "None"
+    },
+    "input": {
+      "task": "input",
+      "exit_status": 0,
+      "elapsed_s": 0.2552591009999787,
+      "user_s": 0.250102,
+      "system_s": 0.072063,
+      "maxrss_KiB": 19008,
+      "audit_rejections": [],
+      "threads_at_exit": 1,
+      "python": "3.12.3",
+      "libc": "glibc 2.39",
+      "torch": "None"
+    },
+    "base": {
+      "task": "base",
+      "exit_status": 0,
+      "elapsed_s": 23.500892254999997,
+      "user_s": 5.736176,
+      "system_s": 2.005902,
+      "maxrss_KiB": 294048,
+      "audit_rejections": [],
+      "threads_at_exit": 3,
+      "python": "3.12.3",
+      "libc": "glibc 2.39",
+      "torch": "2.16.0+cpu"
+    },
+    "on": {
+      "task": "on",
+      "exit_status": 0,
+      "elapsed_s": 173.291283821,
+      "user_s": 149.39951,
+      "system_s": 5.528954,
+      "maxrss_KiB": 428884,
+      "audit_rejections": [],
+      "threads_at_exit": 3,
+      "python": "3.12.3",
+      "libc": "glibc 2.39",
+      "torch": "2.16.0+cpu"
+    },
+    "windows-on": {
+      "task": "windows-on",
+      "exit_status": 1,
+      "elapsed_s": 1.0738672210000004,
+      "user_s": 0.483054,
+      "system_s": 0.128244,
+      "maxrss_KiB": 93544,
+      "audit_rejections": [],
+      "threads_at_exit": 1,
+      "python": "3.12.3",
+      "libc": "glibc 2.39",
+      "torch": "None"
+    },
+    "off": {
+      "task": "off",
+      "exit_status": 0,
+      "elapsed_s": 168.723114921,
+      "user_s": 141.828091,
+      "system_s": 6.454446,
+      "maxrss_KiB": 435752,
+      "audit_rejections": [],
+      "threads_at_exit": 3,
+      "python": "3.12.3",
+      "libc": "glibc 2.39",
+      "torch": "2.16.0+cpu"
+    },
+    "windows-off": {
+      "task": "windows-off",
+      "exit_status": 1,
+      "elapsed_s": 1.1484045320000291,
+      "user_s": 0.525204,
+      "system_s": 0.10924199999999999,
+      "maxrss_KiB": 93748,
+      "audit_rejections": [],
+      "threads_at_exit": 1,
+      "python": "3.12.3",
+      "libc": "glibc 2.39",
+      "torch": "None"
+    },
+    "compare": {
+      "task": "compare",
+      "exit_status": 0,
+      "elapsed_s": 2.5818022689999793,
+      "user_s": 1.146938,
+      "system_s": 0.221416,
+      "maxrss_KiB": 111568,
+      "audit_rejections": [],
+      "threads_at_exit": 1,
+      "python": "3.12.3",
+      "libc": "glibc 2.39",
+      "torch": "None"
+    }
+  },
+  "field_core_check": {
+    "scope": "In-process Linux SHA, shape and active count against same-chart Windows replays. Raw byte mismatch counts compare the two Windows replays only.",
+    "same_input_digest_shape_active_match": true,
+    "tested_bytes": 992240,
+    "between_runs": [
+      {
+        "array_index_comparison": {
+          "bytes": 511920,
+          "changed_active": 0,
+          "max_abs_delta": 0,
+          "mean_abs_delta": 0.0,
+          "nonzero_to_zero": 0,
+          "unequal": 0,
+          "zero_to_nonzero": 0
+        },
+        "catalog_parent": 1,
+        "counterfactual_linux_xyz_on_windows_lattice": "c5b3e1b0b117ee4e45b0c265a31e168365c297c16f312413a85e887266614721",
+        "counterfactual_windows_xyz_on_linux_lattice": "c5b3e1b0b117ee4e45b0c265a31e168365c297c16f312413a85e887266614721",
+        "fixed_linux_lattice": {
+          "bytes": 511920,
+          "changed_active": 0,
+          "max_abs_delta": 0,
+          "mean_abs_delta": 0.0,
+          "nonzero_to_zero": 0,
+          "unequal": 0,
+          "zero_to_nonzero": 0
+        },
+        "fixed_windows_lattice": {
+          "bytes": 511920,
+          "changed_active": 0,
+          "max_abs_delta": 0,
+          "mean_abs_delta": 0.0,
+          "nonzero_to_zero": 0,
+          "unequal": 0,
+          "zero_to_nonzero": 0
+        },
+        "for_shell": 2,
+        "origin_delta_linux_minus_windows_xyz": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "array_index_comparison": {
+          "bytes": 480320,
+          "changed_active": 18,
+          "max_abs_delta": 10,
+          "mean_abs_delta": 0.06883535976015989,
+          "nonzero_to_zero": 10,
+          "unequal": 32635,
+          "zero_to_nonzero": 8
+        },
+        "catalog_parent": 2,
+        "counterfactual_linux_xyz_on_windows_lattice": "5626fa599abdb3c1676bc4ceb83b9dfc5926bdb0f30375ec1d134b6c0e9d56df",
+        "counterfactual_windows_xyz_on_linux_lattice": "dedab706efd0700c37fad04fc4682e7a2fe9ccbd858fea0328c53201a117c368",
+        "fixed_linux_lattice": {
+          "bytes": 480320,
+          "changed_active": 15,
+          "max_abs_delta": 9,
+          "mean_abs_delta": 0.05870253164556962,
+          "nonzero_to_zero": 9,
+          "unequal": 27877,
+          "zero_to_nonzero": 6
+        },
+        "fixed_windows_lattice": {
+          "bytes": 480320,
+          "changed_active": 11,
+          "max_abs_delta": 10,
+          "mean_abs_delta": 0.05860259826782145,
+          "nonzero_to_zero": 6,
+          "unequal": 27834,
+          "zero_to_nonzero": 5
+        },
+        "for_shell": 3,
+        "origin_delta_linux_minus_windows_xyz": [
+          -1.767333984375,
+          -0.436279296875,
+          -0.06201171875
+        ]
+      }
+    ]
+  },
+  "measurements": {
+    "enabled": {
+      "shell_seed_distances": [
+        72.66085973018929
+      ],
+      "outside_fraction": 0.03157871812389264,
+      "outside_area_vox2": 163524.70309021624,
+      "side_area_vox2": 5178319.856070804,
+      "fine_outside_fractions": [
+        0.060609931570903844,
+        0.00011778441875809078
+      ],
+      "coarse_outside_fractions": [
+        0.04987554400985035,
+        0.0
+      ],
+      "windows_exact_check": "failure",
+      "windows_different_receipt_keys": [
+        "effective_config_sha256",
+        "exports",
+        "fields"
+      ]
+    },
+    "disabled": {
+      "shell_seed_distances": [
+        72.66085973018929
+      ],
+      "outside_fraction": 0.3019879825404269,
+      "outside_area_vox2": 1621303.5901564634,
+      "side_area_vox2": 5368768.573230959,
+      "fine_outside_fractions": [
+        0.3056108516590295,
+        0.29800380963006
+      ],
+      "coarse_outside_fractions": [
+        0.30246455625656515,
+        0.29754254840148614
+      ],
+      "windows_exact_check": "failure",
+      "windows_different_receipt_keys": [
+        "effective_config_sha256",
+        "exports"
+      ]
+    }
+  }
+}

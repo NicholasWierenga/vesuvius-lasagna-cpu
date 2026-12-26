@@ -1,0 +1,273 @@
+{
+  "disabled": {
+    "axis_sha256": "b6da51b5e37a68aa3ac80c03a60d168480bf9a10a9bd48ec7126b25e2e3f6824",
+    "backend": "zarr",
+    "compiled_cylinder_normal": false,
+    "config_sha256": "cdc9deeb5be601498af258181aca46cb0e4b825aed8b4c3cee891e6678d80c8c",
+    "coverage_zyx": {
+      "grad_mag": [
+        [
+          1920,
+          736,
+          672
+        ],
+        [
+          2368,
+          1120,
+          1056
+        ]
+      ],
+      "nx": [
+        [
+          1920,
+          736,
+          672
+        ],
+        [
+          2368,
+          1120,
+          1056
+        ]
+      ],
+      "ny": [
+        [
+          1920,
+          736,
+          672
+        ],
+        [
+          2368,
+          1120,
+          1056
+        ]
+      ]
+    },
+    "cyl_outside": 0.0,
+    "effective_config_sha256": "57de6d9bb5b349fffab0ba3e6ab8101d2fdf4aafd7174ba3cfab7482b102651c",
+    "effective_growth": "inward",
+    "exports": [
+      {
+        "index": 1,
+        "name": "interm_shell_0002.tifxyz",
+        "scale": [
+          0.005,
+          0.005
+        ],
+        "shape": [
+          6,
+          16,
+          3
+        ],
+        "stage": "stage0.cyl_grow_shell2",
+        "xyz_sha256": "a90e5f706d494c8a23ac118062c87f72ab92444a1df214ef71d138dfe8daf0a9"
+      },
+      {
+        "index": 2,
+        "name": "interm_shell_0003.tifxyz",
+        "scale": [
+          0.005,
+          0.005
+        ],
+        "shape": [
+          6,
+          14,
+          3
+        ],
+        "stage": "stage0.cyl_grow_shell3",
+        "xyz_sha256": "816a6e6d8008197d7a3c847177845fa9afe1e2c121b55ab4b28a13b2c6bbd734"
+      },
+      {
+        "index": 1,
+        "name": "shell_0002.tifxyz",
+        "scale": [
+          0.005,
+          0.005
+        ],
+        "shape": [
+          6,
+          16,
+          3
+        ],
+        "stage": "stage0.cyl_grow_refine_shell2",
+        "xyz_sha256": "4958e4e0ee95bc7612de467b2ae3002e69103d15d00e480939c4fd4b79d5bb81"
+      },
+      {
+        "index": 2,
+        "name": "shell_0003.tifxyz",
+        "scale": [
+          0.005,
+          0.005
+        ],
+        "shape": [
+          6,
+          14,
+          3
+        ],
+        "stage": "stage0.cyl_grow_refine_shell3",
+        "xyz_sha256": "6726b23d710771f44e5b60cfaacf8c9b51eeb23f443bfda188530ee04f130f14"
+      }
+    ],
+    "fields": [],
+    "inwards": true,
+    "manifest_sha256": "38ed9a408bab65e603bdff2d2996af91af9ef6ad37b08a4d3bf8b06d83b9d32b",
+    "optimizer_updates": 6000,
+    "precision_bits": 32,
+    "shell_count": 3,
+    "source": {
+      "bytes": 1558849,
+      "commit": "54e1f07ad8097953035351f4b1db834ee1d59c99",
+      "files": 46,
+      "manifest_sha256": "a85c74e6c82d4271ff85b2354912841954dbc7c8c7588b899b2bb47307200231"
+    },
+    "start_xyz_sha256": "ddecd54fd20ebcf5406e60036ede7f358ab7e6928d8dbb526e188d7b8338814c",
+    "status": "complete",
+    "threads": 1,
+    "torch_version": "2.16.0+cpu"
+  },
+  "enabled": {
+    "axis_sha256": "b6da51b5e37a68aa3ac80c03a60d168480bf9a10a9bd48ec7126b25e2e3f6824",
+    "backend": "zarr",
+    "compiled_cylinder_normal": false,
+    "config_sha256": "cdc9deeb5be601498af258181aca46cb0e4b825aed8b4c3cee891e6678d80c8c",
+    "coverage_zyx": {
+      "grad_mag": [
+        [
+          1920,
+          736,
+          672
+        ],
+        [
+          2368,
+          1120,
+          1056
+        ]
+      ],
+      "nx": [
+        [
+          1920,
+          736,
+          672
+        ],
+        [
+          2368,
+          1120,
+          1056
+        ]
+      ],
+      "ny": [
+        [
+          1920,
+          736,
+          672
+        ],
+        [
+          2368,
+          1120,
+          1056
+        ]
+      ]
+    },
+    "cyl_outside": 100.0,
+    "effective_config_sha256": "b097a608d669e5555a0565bf104d9b2dcd03ee8707750f48d888a2cff59fbd7f",
+    "effective_growth": "inward",
+    "exports": [
+      {
+        "index": 1,
+        "name": "interm_shell_0002.tifxyz",
+        "scale": [
+          0.005,
+          0.005
+        ],
+        "shape": [
+          6,
+          16,
+          3
+        ],
+        "stage": "stage0.cyl_grow_shell2",
+        "xyz_sha256": "d14280255d3869618a01fcb2b8a1dde82a9a2a05c28cb69c2712579b10db4381"
+      },
+      {
+        "index": 2,
+        "name": "interm_shell_0003.tifxyz",
+        "scale": [
+          0.005,
+          0.005
+        ],
+        "shape": [
+          6,
+          14,
+          3
+        ],
+        "stage": "stage0.cyl_grow_shell3",
+        "xyz_sha256": "33eec0ee9db12f64ee4e839bf6026273314109ac6d1ddc43910c9043a6d2fe9e"
+      },
+      {
+        "index": 1,
+        "name": "shell_0002.tifxyz",
+        "scale": [
+          0.005,
+          0.005
+        ],
+        "shape": [
+          6,
+          16,
+          3
+        ],
+        "stage": "stage0.cyl_grow_refine_shell2",
+        "xyz_sha256": "162832badc785db75ba26e4dc8be42e30876d512214f87a6ba40d7bcf653f91d"
+      },
+      {
+        "index": 2,
+        "name": "shell_0003.tifxyz",
+        "scale": [
+          0.005,
+          0.005
+        ],
+        "shape": [
+          6,
+          14,
+          3
+        ],
+        "stage": "stage0.cyl_grow_refine_shell3",
+        "xyz_sha256": "b86b0741a7fe2ea2e518825ffa9af294fe13011574b030d98033237204e0e1b1"
+      }
+    ],
+    "fields": [
+      {
+        "active": 509117,
+        "mode": "outside",
+        "sha256": "c5b3e1b0b117ee4e45b0c265a31e168365c297c16f312413a85e887266614721",
+        "shape_zyx": [
+          79,
+          81,
+          80
+        ]
+      },
+      {
+        "active": 478350,
+        "mode": "outside",
+        "sha256": "fddcf38c748ecff671a3b90084f5cf7e46aee17a659876ea596143d75371f263",
+        "shape_zyx": [
+          79,
+          76,
+          80
+        ]
+      }
+    ],
+    "inwards": true,
+    "manifest_sha256": "38ed9a408bab65e603bdff2d2996af91af9ef6ad37b08a4d3bf8b06d83b9d32b",
+    "optimizer_updates": 6000,
+    "precision_bits": 32,
+    "shell_count": 3,
+    "source": {
+      "bytes": 1558849,
+      "commit": "54e1f07ad8097953035351f4b1db834ee1d59c99",
+      "files": 46,
+      "manifest_sha256": "a85c74e6c82d4271ff85b2354912841954dbc7c8c7588b899b2bb47307200231"
+    },
+    "start_xyz_sha256": "ddecd54fd20ebcf5406e60036ede7f358ab7e6928d8dbb526e188d7b8338814c",
+    "status": "complete",
+    "threads": 1,
+    "torch_version": "2.16.0+cpu"
+  }
+}
