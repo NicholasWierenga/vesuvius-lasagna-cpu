@@ -1,0 +1,115 @@
+{
+  "parent": {
+    "name": "shell_0001.tifxyz",
+    "shape": [
+      6,
+      14,
+      3
+    ],
+    "scale": [
+      0.005,
+      0.005
+    ],
+    "stage": "stage0.cyl_grow_refine_shell3",
+    "index": 2,
+    "xyz_sha256": "cc73ab18705ded2300ad1bb245b3d83e8d6c71d313e58f17677bf8946e2795f1"
+  },
+  "receipt": {
+    "status": "complete",
+    "backend": "zarr",
+    "start_xyz_sha256": "cc73ab18705ded2300ad1bb245b3d83e8d6c71d313e58f17677bf8946e2795f1",
+    "optimizer_updates": 6000,
+    "effective_growth": "inward",
+    "cyl_outside": 100.0,
+    "source": {
+      "commit": "54e1f07ad8097953035351f4b1db834ee1d59c99",
+      "manifest_sha256": "a85c74e6c82d4271ff85b2354912841954dbc7c8c7588b899b2bb47307200231",
+      "files": 46,
+      "bytes": 1558849
+    },
+    "fields": [
+      {
+        "mode": "outside",
+        "shape_zyx": [
+          80,
+          75,
+          79
+        ],
+        "sha256": "9ec12258b9ea4a70dac70b3dd348d0568f1b17c3b68b249035d6432e22d79952",
+        "active": 472330
+      },
+      {
+        "mode": "outside",
+        "shape_zyx": [
+          80,
+          74,
+          78
+        ],
+        "sha256": "139855aa95d428c5103f56abae01c0963b0a868a115f6f198a9a2225f8f1b092",
+        "active": 460400
+      }
+    ],
+    "exports": [
+      {
+        "name": "interm_shell_0002.tifxyz",
+        "shape": [
+          6,
+          13,
+          3
+        ],
+        "stage": "stage0.cyl_grow_shell2",
+        "index": 1,
+        "scale": [
+          0.005,
+          0.005
+        ],
+        "xyz_sha256": "ef03174b0e973316371adc3faf5f21a5f950e2d007d1a8882163950d2232d14b"
+      },
+      {
+        "name": "interm_shell_0003.tifxyz",
+        "shape": [
+          6,
+          12,
+          3
+        ],
+        "stage": "stage0.cyl_grow_shell3",
+        "index": 2,
+        "scale": [
+          0.005,
+          0.005
+        ],
+        "xyz_sha256": "31cb713fb3c48d64375dec4a891a13d00186d82e304df19272f3291269fac489"
+      },
+      {
+        "name": "shell_0002.tifxyz",
+        "shape": [
+          6,
+          13,
+          3
+        ],
+        "stage": "stage0.cyl_grow_refine_shell2",
+        "index": 1,
+        "scale": [
+          0.005,
+          0.005
+        ],
+        "xyz_sha256": "709f0a2fa1eef4b155abf846f67b60271990dbc6dffaf70fb321777649c45893"
+      },
+      {
+        "name": "shell_0003.tifxyz",
+        "shape": [
+          6,
+          12,
+          3
+        ],
+        "stage": "stage0.cyl_grow_refine_shell3",
+        "index": 2,
+        "scale": [
+          0.005,
+          0.005
+        ],
+        "xyz_sha256": "5636892cc0a6227231e4fe2a5b331918aa652063e6b702fef29b09bb99668343"
+      }
+    ]
+  }
+}

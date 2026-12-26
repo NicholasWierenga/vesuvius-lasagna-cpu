@@ -76,9 +76,10 @@ Check for `"status": "complete"` in each `receipt.json`, then inspect `compariso
 
 ## Interpret replay checks
 
-Copy the five Linux supplement files beside the unmodified launcher. To inspect every stored XYZ array, compare its hash with its own receipt and list differences from both recorded runs, use the following command.
+From the release directory, run the following commands to test sampling on generated inputs and inspect every stored XYZ array against its own receipt. The second command also lists differences from both recorded runs.
 
 ```bash
+"$py" -B -s test_compact.py "$src"
 "$py" -B -s check_linux.py "$work/on" "$work/off"
 ```
 

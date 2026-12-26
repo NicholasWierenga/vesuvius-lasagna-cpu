@@ -1,6 +1,6 @@
 # Run Lasagna shell growth on CPU
 
-**Choose your platform.** [Windows x64](#set-up-on-windows-x64) · [Linux x86-64 and WSL2](LINUX-INSTALL.md) · [Windows measurements](EVIDENCE.md) · [Linux measurements](LINUX-RESULTS.md)
+**Choose your platform.** [Windows x64](#set-up-on-windows-x64) · [Linux x86-64 and WSL2](LINUX-INSTALL.md) · [Windows measurements](EVIDENCE.md) · [Linux measurements](LINUX-RESULTS.md) · [Restart comparison](RESTART.md)
 
 Both tested setups completed the two 6,000-step runs with prebuilt Python packages. The resulting meshes differed across platforms. On each system the penalty calculation matched a compiled reference for that run’s own input geometry. Check the geometry, selected shell and downstream crop again after refitting. Keep the source identifier and receipt with the exported files.
 
@@ -41,7 +41,9 @@ The measured CPU example took about four to five minutes after setup, with about
 
 The useful outputs are `local/on/catalog`, `local/on/intermediate` and `local/on/receipt.json`. A resumed run puts a four-file copy of the original under `shell_0001.tifxyz` and preserves its metadata. Use the catalog ordinal when the source's own ordinal differs. Only final shells go into the catalog. Point `--init-shell-dir` at that directory in a compatible Villa installation after review. The tiny source subset is for cylinder growth only.
 
-For the published comparison, run the same job with the existing penalty disabled and compare the two catalogs. This is an ablation, not the recommended workflow.
+**Continuing from the last final of another run?** A new catalog omits earlier candidates. Follow the [catalog preservation guide](catalog-addon/README.md) to carry them into a new, separate directory alongside the latest finals. In a [Linux restart](RESTART.md), five clicks selected earlier candidates when the full history was available. Replacing the previous folder with the restart alone would have made all five fall farther from the nearest available triangle.
+
+For the published comparison, run the same job with the existing penalty disabled and compare the two catalogs. This isolates the effect of that term. Keep it enabled for normal use.
 
 ```powershell
 & $py -B -s run.py --lasagna $src --input $vol --start-shell local/start --count 3 --inwards --seed 3139 4020 8499 --baseline-no-barrier --out local/off

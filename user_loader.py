@@ -345,19 +345,35 @@ class LocalCylinder(AbstractContextManager):
             if self._closed or xyz.device.type!="cpu":
                 raise ValueError("Expected an active CPU session")
             if xyz.numel():
-                v=(xyz.detach().reshape(-1,3)-origin.reshape(3))*inv_scale.reshape(3)
-                if not torch.isfinite(v).all().item():
-                    raise ValueError("Nonfinite native query")
+                points=xyz.detach().reshape(-1,3)
+                offset,scale=origin.reshape(3),inv_scale.reshape(3)
+                v=(points-offset)*scale
+                # Retain the unpadded footprint, including negative subnormals
+                # that can round to zero in the native float32 computation.
+                raw=(points.double()-offset.double())*scale.double()
+                # Reject nonfinite or out-of-range values before any int64 cast.
+                # The preceding float64 below 2**63 leaves room for both taps.
+                limit=float(1<<63)
+                if not ((scale>0).all().item() and
+                        ((v>=0)&(v<limit)&(raw>=0)&(raw<limit)).all().item()):
+                    raise ValueError("Invalid spacing or sample outside declared coverage")
                 # Include all derivative corners, even at zero interpolation weight.
                 # Mirror the native arithmetic in a padded 34-cube of stride 32.
-                base=torch.floor(v/32)*32
-                local=torch.floor(v-base+1)
-                low=(base-1+local.clamp(0,33)).amin(0).to(torch.int64).numpy()[::-1]
-                high=(base+(local+1).clamp(0,33)).amax(0).to(torch.int64).numpy()[::-1]
+                chunk=torch.floor(v/32)
+                # Native float32 comparisons can round a very large grid size
+                # down and silently zero a last chunk despite valid metadata.
+                if max(cache.chunk_grid)>1<<24 and not (
+                        chunk<chunk.new_tensor(cache.chunk_grid[::-1])).all().item():
+                    raise ValueError("Sample outside native float32 chunk grid")
+                base=chunk*32
+                local=torch.floor(v-base+1).long()
+                # Preserve float32 chunk selection, then add offsets as integers.
+                # At large indices float32 can lose a derivative tap or add one.
+                base=base.long()
+                low=(base-1+local.clamp(0,33)).amin(0).numpy()[::-1]
+                high=(base+(local+1).clamp(0,33)).amax(0).numpy()[::-1]
                 # Include the mathematical footprint too. Adding the one-voxel
                 # pad can round a point just below a chunk edge onto the edge.
-                # Recompute in float64 to preserve negative subnormals under scaling.
-                raw=(xyz.detach().reshape(-1,3).double()-origin.reshape(3).double())*inv_scale.reshape(3).double()
                 raw_floor=torch.floor(raw)
                 low=np.minimum(low,raw_floor.amin(0).to(torch.int64).numpy()[::-1])
                 high=np.maximum(high,raw_floor.amax(0).to(torch.int64).numpy()[::-1]+2)

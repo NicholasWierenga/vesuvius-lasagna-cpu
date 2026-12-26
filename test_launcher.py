@@ -414,6 +414,7 @@ class LaunchTest(unittest.TestCase):
         import torch
         class Pool:
             channels=("nx","ny","grad_mag")
+            chunk_grid=(8,8,8)
             def __init__(self):
                 self.calls=0
             def grid_sample(self,*args,**kwargs):
@@ -441,9 +442,41 @@ class LaunchTest(unittest.TestCase):
                 vm._bounds={k:((0,0,0),(256,256,256)) for k in Pool.channels}
                 with self.assertRaises(ValueError):
                     sample(x=np.nextafter(np.float32(0.),np.float32(-1.)))
+                # A huge batch maximum must never wrap into an apparently
+                # supported sample. Negative underflow must still be caught.
+                for bad in (2.**63,-2.**63,1.e30,-1.e30):
+                    q=torch.tensor([[1.,2.,3.],[bad,2.,3.]],dtype=torch.float32)
+                    with self.assertRaises(ValueError):
+                        pool.grid_sample(q,torch.zeros(3),torch.ones(3))
+                # Exercise large indices using synthetic bounds and no allocation
+                # of a large array. Check both faces of each half-open interval.
+                pool.chunk_grid=(1,1,1<<21)
+                for x,offset,inv,lo,hi in (
+                    (838860800.,0.,1/25,33554431,33554434),
+                    (33554436.,0.,1.,33554436,33554438),
+                    (494929728.,-1.9,2/59,16777278,16777281),
+                ):
+                    q=torch.tensor([[x,2.,3.]],dtype=torch.float32)
+                    o=torch.tensor([offset,0.,0.],dtype=torch.float32)
+                    k=torch.tensor([inv,1.,1.],dtype=torch.float32)
+                    for start,end in ((lo+1,hi),(lo,hi-1),(lo,hi)):
+                        vm._bounds={name:((3,2,start),(5,4,end)) for name in Pool.channels}
+                        if (start,end)==(lo,hi):
+                            self.assertEqual(pool.grid_sample(q,o,k),99)
+                        else:
+                            with self.assertRaises(ValueError):
+                                pool.grid_sample(q,o,k)
+                # Native chunk-count comparison rounds 2**24+1 down to 2**24.
+                pool.chunk_grid=(1,1,2**24+1)
+                vm._bounds={name:((0,0,0),(32,32,2**29+32)) for name in Pool.channels}
+                q=torch.tensor([[2.**29,2.,3.]],dtype=torch.float32)
+                with self.assertRaises(ValueError):
+                    pool.grid_sample(q,torch.zeros(3),torch.ones(3))
+                pool.chunk_grid=(1,1,2**24+2)
+                self.assertEqual(pool.grid_sample(q,torch.zeros(3),torch.ones(3)),99)
             with self.assertRaises(ValueError):
                 sample()
-            self.assertEqual(pool.calls,2)
+            self.assertEqual(pool.calls,6)
 
     def test_interrupted_child(self):
         with TemporaryDirectory(dir=HERE) as tmp:
